@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>La Palmeruca · Terraza & Parrilla en Comillas</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="La Palmeruca, terraza con parrilla, cócteles y música en directo en el corazón de Comillas. Abierto las tardes de verano. Ven a disfrutar del atardecer entre palmeras.">
+    
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --color-bg: #faf5ee;
+            --color-primary: #1f4d3b;
+            --color-secondary: #d6a461;
+            --color-accent: #f7d7a3;
+            --color-text: #222222;
+            --color-white: #ffffff;
+            --shadow-soft: 0 8px 20px rgba(0,0,0,0.08);
+            --radius: 12px;
+            --max-width: 1100px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        header {
+            position: relative;
+            min-height: 100vh;
+            color: var(--color-white);
+            background: radial-gradient(circle at top left, rgba(255,255,255,0.25), transparent 55%),
+                        linear-gradient(to bottom right, #163428, #3c8463);
+            overflow: hidden;
+        }
+
+        /* NAV */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(10, 24, 18, 0.92);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .logo-title {
+            font-family: "Playfair Display", serif;
+            font-size: 1.3rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .logo-sub {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            opacity: 0.75;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+
+        .nav-links a {
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-secondary);
+            transition: width 0.2s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.4);
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        /* HERO */
+        .hero {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 80px 20px 60px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(0,0,0,0.25);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+        }
+
+        .hero-title {
+            margin-top: 18px;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(2.3rem, 4vw, 3.2rem);
+            line-height: 1.1;
+        }
+
+        .hero-title span {
+            color: var(--color-accent);
+        }
+
+        .hero-text {
+            margin-top: 16px;
+            max-width: 32rem;
+            font-size: 0.98rem;
+            opacity: 0.9;
+        }
+
+        .hero-meta {
+            margin-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 0.85rem;
+        }
+
+        .hero-meta-item {
+            display: inline-flex;
+            flex-direction: column;
+        }
+
+        .hero-meta-label {
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-size: 0.72rem;
+            opacity: 0.7;
+        }
+
+        .hero-meta-value {
+            font-weight: 600;
+        }
+
+        .hero-actions {
+            margin-top: 26px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 999px;
+            border: none;
+            font-size: 0.9rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--color-secondary);
+            color: #31210f;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 26px rgba(0,0,0,0.18);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--color-white);
+            border: 1px solid rgba(255,255,255,0.55);
+        }
+
+        .btn-outline:hover {
+            background: rgba(0,0,0,0.2);
+        }
+
+        .hero-note {
+            margin-top: 16px;
+            font-size: 0.78rem;
+            opacity: 0.8;
+        }
+
+        .hero-media {
+            position: relative;
+        }
+
+        .hero-card {
+            border-radius: 26px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(255,255,255,0.14);
+            background: rgba(0,0,0,0.35);
+            backdrop-filter: blur(14px);
+        }
+
+        .hero-card-main {
+            position: relative;
+            padding: 16px;
+            height: 320px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .hero-card-tag {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .hero-img {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            object-fit: cover;
+            filter: brightness(0.75);
+        }
+
+        .hero-card-title {
+            font-family: "Playfair Display", serif;
+            font-size: 1.25rem;
+            margin-bottom: 4px;
+        }
+
+        .hero-card-sub {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .hero-badges {
+            margin-top: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.7rem;
+        }
+
+        .hero-badge {
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .hero-card-footer {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .rating span {
+            font-size: 0.8rem;
+        }
+
+        /* MAIN SECTIONS */
+        main {
+            background: var(--color-bg);
+        }
+
+        section {
+            padding: 70px 20px;
+        }
+
+        .section-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 26px;
+        }
+
+        .section-kicker {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--color-primary);
+        }
+
+        .section-title {
+            margin-top: 4px;
+            font-family: "Playfair Display", serif;
+            font-size: 1.7rem;
+            color: var(--color-primary);
+        }
+
+        .section-text {
+            margin-top: 10px;
+            max-width: 36rem;
+            font-size: 0.95rem;
+        }
+
+        /* SOBRE */
+        #sobre .content {
+            display: grid;
+            gap: 32px;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            align-items: start;
+        }
+
+        .pill-list {
+            margin-top: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pill {
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: #fff;
+            border: 1px solid rgba(0,0,0,0.06);
+            font-size: 0.8rem;
+        }
+
+        .sobre-card {
+            background: #ffffff;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-soft);
+            padding: 20px;
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .sobre-highlight {
+            font-size: 0.9rem;
+        }
+
+        .sobre-highlight strong {
+            color: var(--color-primary);
+        }
+
+        .list {
+            margin-top: 12px;
+            padding-left: 18px;
+            font-size: 0.9rem;
+        }
+
+        .list li + li {
+            margin-top: 4px;
+        }
+
+        /* CARTA */
+        #carta .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 18px;
+        }
+
+        .menu-card {
+            background: #ffffff;
+            border-radius: var(--radius);
+            padding: 18px 18px 20px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .menu-card h3 {
+            font-family: "Playfair Display", serif;
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+            color: var(--color-primary);
+        }
+
+        .menu-card p {
+            font-size: 0.9rem;
+        }
+
+        .menu-chip-row {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .chip {
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: #f5efe3;
+            font-size: 0.78rem;
+        }
+
+        .menu-footer {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .menu-note {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        /* EVENTOS */
+        #eventos .event-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+            gap: 26px;
+            align-items: center;
+        }
+
+        .event-card {
+            background: linear-gradient(135deg, #1f4d3b, #3c8463);
+            color: #ffffff;
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .event-card h3 {
+            font-family: "Playfair Display", serif;
+            margin-bottom: 6px;
+            font-size: 1.25rem;
+        }
+
+        .event-card p {
+            font-size: 0.9rem;
+            opacity: 0.94;
+        }
+
+        .event-pill-row {
+            margin-top: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.8rem;
+        }
+
+        .event-pill {
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(0,0,0,0.25);
+        }
+
+        .event-note {
+            margin-top: 10px;
+            font-size: 0.8rem;
+            opacity: 0.85;
+        }
+
+        /* GALERÍA */
+        #galeria .gallery-grid {
+            display: grid;
+            grid-template-columns: 2fr 1.4fr;
+            gap: 10px;
+        }
+
+        .gallery-main {
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .gallery-side {
+            display: grid;
+            grid-template-rows: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .gallery-img {
+            height: 100%;
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .gallery-img img {
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-caption {
+            margin-top: 10px;
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        /* UBICACIÓN */
+        #ubicacion .location-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+            gap: 26px;
+        }
+
+        .map-wrapper {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(0,0,0,0.06);
+            background: #e4e0d4;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            border: none;
+        }
+
+        .location-card {
+            background: #ffffff;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(0,0,0,0.04);
+            padding: 18px;
+            font-size: 0.9rem;
+        }
+
+        .location-row {
+            margin-top: 10px;
+        }
+
+        .location-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--color-primary);
+        }
+
+        .location-value {
+            margin-top: 2px;
+        }
+
+        /* CONTACTO */
+        #contacto .contact-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+            gap: 26px;
+        }
+
+        .contact-card {
+            background: #ffffff;
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+
+        form {
+            display: grid;
+            gap: 12px;
+        }
+
+        label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--color-primary);
+        }
+
+        input, textarea {
+            margin-top: 4px;
+            width: 100%;
+            padding: 9px 10px;
+            border-radius: 8px;
+            border: 1px solid #d5cbbc;
+            font-family: inherit;
+            font-size: 0.9rem;
+            background: #fbf8f2;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--color-secondary);
+            box-shadow: 0 0 0 1px rgba(214,164,97,0.5);
+        }
+
+        .contact-info {
+            font-size: 0.9rem;
+        }
+
+        .contact-info-group {
+            margin-top: 10px;
+        }
+
+        .social-links {
+            margin-top: 12px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .social-pill {
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid #ddd2bf;
+            font-size: 0.82rem;
+        }
+
+        footer {
+            border-top: 1px solid rgba(0,0,0,0.08);
+            padding: 16px 20px 26px;
+            font-size: 0.8rem;
+            color: #5b554b;
+        }
+
+        .footer-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 880px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 60px;
+            }
+
+            .hero-media {
+                order: -1;
+            }
+
+            #sobre .content,
+            #eventos .event-grid,
+            #ubicacion .location-grid,
+            #contacto .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-inner {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: flex-end;
+                font-size: 0.75rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            section {
+                padding: 54px 18px;
+            }
+
+            #galeria .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-side {
+                grid-template-rows: none;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+    </style>
+
+    <script>
+        // Scroll suave para los enlaces internos
+        document.addEventListener("DOMContentLoaded", function() {
+            document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+                anchor.addEventListener("click", function (e) {
+                    const targetId = this.getAttribute("href");
+                    if (targetId.length > 1) {
+                        e.preventDefault();
+                        const target = document.querySelector(targetId);
+                        if (target) {
+                            target.scrollIntoView({ behavior: "smooth" });
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</head>
+<body>
+
+<header id="inicio">
+    <div class="nav">
+        <div class="nav-inner">
+            <div class="logo">
+                <div class="logo-title">La Palmeruca</div>
+                <div class="logo-sub">Comillas · Cantabria</div>
+            </div>
+            <nav class="nav-links">
+                <a href="#sobre">La terraza</a>
+                <a href="#carta">Carta</a>
+                <a href="#eventos">Eventos</a>
+                <a href="#galeria">Galería</a>
+                <a href="#ubicacion">Cómo llegar</a>
+                <a href="#contacto" class="nav-cta">Reservas</a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="hero">
+        <div class="hero-copy">
+            <div class="hero-tag">Terraza · Parrilla · Cócteles</div>
+            <h1 class="hero-title">
+                Atardeceres entre <span>palmeras</span> en el corazón de Comillas
+            </h1>
+            <p class="hero-text">
+                La Palmeruca es un espacio único al aire libre para comer, beber y disfrutar de la música en directo en Comillas. 
+                Una terraza rodeada de verde, brasas encendidas y buen ambiente desde la tarde hasta la noche en los meses de verano.
+            </p>
+
+            <div class="hero-meta">
+                <div class="hero-meta-item">
+                    <span class="hero-meta-label">Temporada</span>
+                    <span class="hero-meta-value">Verano · Apertura tarde</span>
+                </div>
+                <div class="hero-meta-item">
+                    <span class="hero-meta-label">Ubicación</span>
+                    <span class="hero-meta-value">C. Gonzalo de la Torre de Trassierra 2A</span>
+                </div>
+                <div class="hero-meta-item">
+                    <span class="hero-meta-label">Plan</span>
+                    <span class="hero-meta-value">Parrilla, tacos &amp; cócteles</span>
+                </div>
+            </div>
+
+            <div class="hero-actions">
+                <a href="#carta" class="btn btn-primary">Ver carta</a>
+                <a href="#contacto" class="btn btn-outline">Solicitar reserva</a>
+            </div>
+
+            <p class="hero-note">
+                Abrimos las tardes de verano a partir de las 18:00 (horario orientativo, consulta Google Maps para horarios actualizados).
+            </p>
+        </div>
+
+        <div class="hero-media">
+            <div class="hero-card">
+                <div class="hero-card-main">
+                    <!-- REEMPLAZA src CON UNA FOTO REAL DE LA TERRAZA -->
+                    <img src="img/terraza-la-palmeruca-hero.jpg" alt="Terraza de La Palmeruca al atardecer" class="hero-img">
+                    <div class="hero-card-tag">Verano en Comillas</div>
+                    <div class="hero-card-title">La Palmeruca by night</div>
+                    <div class="hero-card-sub">
+                        Luz cálida, mesas al aire libre, parrilla encendida y música en directo.
+                    </div>
+                    <div class="hero-badges">
+                        <span class="hero-badge">Parrilla argentina</span>
+                        <span class="hero-badge">Tacos &amp; guacamole</span>
+                        <span class="hero-badge">Cócteles</span>
+                        <span class="hero-badge">Música en directo</span>
+                    </div>
+                    <div class="hero-card-footer">
+                        <div class="rating">
+                            <span>★ 4,6</span>
+                            <span>· Google</span>
+                        </div>
+                        <div>Comillas, Cantabria</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- SOBRE LA TERRAZA -->
+    <section id="sobre">
+        <div class="section-inner">
+            <div class="section-header">
+                <div class="section-kicker">La terraza</div>
+                <h2 class="section-title">Un oasis entre palmeras en pleno Comillas</h2>
+                <p class="section-text">
+                    La Palmeruca nació para disfrutar el verano de otra forma: comida rica, brasas, cocktails 
+                    y buen ambiente al aire libre. Un sitio pensado para venir con amigos, en pareja o en familia
+                    y alargar la tarde hasta que se vaya el sol.
+                </p>
+            </div>
+
+            <div class="content">
+                <div>
+                    <p>
+                        Estamos a dos minutos andando del centro, pero en una zona tranquila, rodeados de verde. 
+                        La terraza es amplia, con diferentes ambientes, mesas altas y bajas, y espacio para moverse con comodidad.
+                    </p>
+
+                    <div class="pill-list">
+                        <span class="pill">Parrilla &amp; brasas</span>
+                        <span class="pill">Cocina informal para compartir</span>
+                        <span class="pill">Cócteles y copas</span>
+                        <span class="pill">Música en directo</span>
+                        <span class="pill">Ambiente relajado</span>
+                    </div>
+                </div>
+
+                <aside class="sobre-card">
+                    <p class="sobre-highlight">
+                        <strong>Qué vas a encontrar en La Palmeruca</strong>
+                    </p>
+                    <ul class="list">
+                        <li>Guacamole casero, tequeños, tacos y quesadillas para abrir apetito.</li>
+                        <li>Carnes a la parrilla: entraña, vacío, mollejas, chuletones y hamburguesas.</li>
+                        <li>Postres con toque argentino y helados para rematar la noche.</li>
+                        <li>Cervezas, vermut, vinos, cócteles y copas para todos los gustos.</li>
+                    </ul>
+                    <p class="menu-note">
+                        La carta puede variar a lo largo de la temporada. Consulta siempre la carta actualizada en el local.
+                    </p>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARTA -->
+    <section id="carta">
+        <div class="section-inner">
+            <div class="section-header">
+                <div class="section-kicker">Carta</div>
+                <h2 class="section-title">Parrilla, tacos y platos para compartir</h2>
+                <p class="section-text">
+                    Nuestra cocina mezcla parrilla argentina, clásicos para picar y platos pensados para compartir en mesa. 
+                    Todo acompañado de una selección de bebidas y cócteles para alargar la tarde.
+                </p>
+            </div>
+
+            <div class="menu-grid">
+                <article class="menu-card">
+                    <h3>Para empezar</h3>
+                    <p>Picoteo perfecto para la primera cerveza o el primer cóctel.</p>
+                    <div class="menu-chip-row">
+                        <span class="chip">Guacamole con totopos</span>
+                        <span class="chip">Tequeños</span>
+                        <span class="chip">Fingers de pollo</span>
+                        <span class="chip">Empanadas argentinas</span>
+                    </div>
+                </article>
+
+                <article class="menu-card">
+                    <h3>Tacos &amp; quesadillas</h3>
+                    <p>Sabores mexicanos con nuestro toque para compartir (o no).</p>
+                    <div class="menu-chip-row">
+                        <span class="chip">Tacos de carnitas</span>
+                        <span class="chip">Cochinita</span>
+                        <span class="chip">Tinga de pollo</span>
+                        <span class="chip">Quesadillas cheddar / bacon</span>
+                    </div>
+                </article>
+
+                <article class="menu-card">
+                    <h3>Parrilla</h3>
+                    <p>Brasas encendidas todas las noches: cortes de carne y hamburguesas.</p>
+                    <div class="menu-chip-row">
+                        <span class="chip">Choripán</span>
+                        <span class="chip">Hamburguesa a la parrilla</span>
+                        <span class="chip">Entraña</span>
+                        <span class="chip">Vacío</span>
+                        <span class="chip">Mollejas</span>
+                        <span class="chip">Chuletón para compartir</span>
+                    </div>
+                </article>
+
+                <article class="menu-card">
+                    <h3>Postres &amp; bebidas</h3>
+                    <p>Para cerrar la noche o alargarla un poco más.</p>
+                    <div class="menu-chip-row">
+                        <span class="chip">Panqueque con dulce de leche</span>
+                        <span class="chip">Helados</span>
+                        <span class="chip">Ensalada de fruta fresca</span>
+                        <span class="chip">Cervezas y vermut</span>
+                        <span class="chip">Tintos de verano &amp; calimocho</span>
+                        <span class="chip">Cócteles y copas</span>
+                    </div>
+                </article>
+            </div>
+
+            <div class="menu-footer">
+                <p class="menu-note">
+                    * Los precios pueden cambiar durante la temporada. Pregunta siempre por la carta actualizada en el local.
+                </p>
+                <a href="https://www.lapalmeruca.com/menu.pdf" target="_blank" class="btn btn-primary">
+                    Descargar carta completa (PDF)
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- EVENTOS -->
+    <section id="eventos">
+        <div class="section-inner">
+            <div class="section-header">
+                <div class="section-kicker">Música &amp; ambiente</div>
+                <h2 class="section-title">Música en directo y noches especiales</h2>
+                <p class="section-text">
+                    Durante el verano programamos conciertos acústicos, DJs y eventos especiales. 
+                    Síguenos en Instagram para enterarte de la agenda semana a semana.
+                </p>
+            </div>
+
+            <div class="event-grid">
+                <div class="event-card">
+                    <h3>Noches con música en directo</h3>
+                    <p>
+                        Reiniciamos el sabor, la música y la diversión cada temporada. 
+                        Artistas locales, sesiones especiales y un ambiente que invita a quedarse hasta tarde.
+                    </p>
+                    <div class="event-pill-row">
+                        <span class="event-pill">Conciertos acústicos</span>
+                        <span class="event-pill">Sesiones DJ</span>
+                        <span class="event-pill">Eventos privados</span>
+                    </div>
+                    <p class="event-note">
+                        ¿Quieres organizar un evento de grupo o una celebración? 
+                        Escríbenos desde el formulario de contacto y cuéntanos tu idea.
+                    </p>
+                </div>
+
+                <div>
+                    <!-- REEMPLAZA LAS IMÁGENES POR FOTOS REALES -->
+                    <div class="gallery-img" style="border-radius: var(--radius); overflow: hidden;">
+                        <img src="img/concierto-la-palmeruca.jpg" alt="Concierto en la terraza de La Palmeruca">
+                    </div>
+                    <p class="gallery-caption">
+                        Consulta nuestro Instagram para conocer la programación de cada semana.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section id="galeria">
+        <div class="section-inner">
+            <div class="section-header">
+                <div class="section-kicker">Galería</div>
+                <h2 class="section-title">Así se vive un atardecer en La Palmeruca</h2>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-main">
+                    <!-- FOTO PRINCIPAL -->
+                    <img src="img/galeria-1.jpg" alt="Vista general de la terraza de La Palmeruca al atardecer">
+                </div>
+                <div class="gallery-side">
+                    <div class="gallery-img">
+                        <img src="img/galeria-2.jpg" alt="Detalle de la parrilla y la carne a la brasa">
+                    </div>
+                    <div class="gallery-img">
+                        <img src="img/galeria-3.jpg" alt="Cócteles en la barra de La Palmeruca">
+                    </div>
+                </div>
+            </div>
+
+            <p class="gallery-caption">
+                * Sustituye estas fotos por imágenes reales de la terraza, la comida y el ambiente de La Palmeruca.
+            </p>
+        </div>
+    </section>
+
+    <!-- UBICACIÓN -->
+    <section id="ubicacion">
+        <div class="section-inner">
+            <div class="section-header">
+                <div class="section-kicker">Cómo llegar</div>
+                <h2 class="section-title">En el corazón de Comillas, pero lejos del ruido</h2>
+                <p class="section-text">
+                    Nos encontrarás muy cerca del centro de Comillas, a pocos minutos andando de la Oficina de Turismo y del casco histórico.
+                </p>
+            </div>
+
+            <div class="location-grid">
+                <div class="map-wrapper">
+                    <!-- SUSTITUYE ESTE iframe POR EL EMBED REAL DE GOOGLE MAPS -->
+                    <iframe 
+                        class="map-placeholder"
+                        src="https://www.google.com/maps/embed?pb="
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Mapa de La Palmeruca en Comillas">
+                    </iframe>
+                </div>
+
+                <div class="location-card">
+                    <div class="location-row">
+                        <div class="location-label">Dirección</div>
+                        <div class="location-value">
+                            C. Gonzalo de la Torre de Trassierra, 2A<br>
+                            39520 · Comillas, Cantabria
+                        </div>
+                    </div>
+
+                    <div class="location-row">
+                        <div class="location-label">Cómo llegar</div>
+                        <div class="location-value">
+                            A unos minutos a pie del centro de Comillas. Puedes llegar fácilmente caminando desde la 
+                            zona de la Oficina de Turismo o el aparcamiento del centro.
+                        </div>
+                    </div>
+
+                    <div class="location-row">
+                        <div class="location-label">Horarios</div>
+                        <div class="location-value">
+                            Temporada de verano · Apertura a partir de las 18:00.<br>
+                            Recomendamos revisar el horario actualizado en Google Maps.
+                        </div>
+                    </div>
+
+                    <div class="location-row">
+                        <div class="location-label">Parking</div>
+                        <div class="location-value">
+                            Aparcamiento público en las calles cercanas y zonas de estacionamiento del centro de Comillas.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+        <div class="section-inner">
+            <div class="section-header">
+                <div class="section-kicker">Contacto &amp; reservas</div>
+                <h2 class="section-title">¿Te guardamos una mesa?</h2>
+                <p class="section-text">
+                    Rellena el formulario y te confirmaremos la disponibilidad lo antes posible durante la temporada.
+                    Para reservas de grupo o eventos privados, cuéntanos todos los detalles.
+                </p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <!-- IMPORTANTE: este formulario es solo frontal.
+                         Necesitarás conectarlo a un backend (Formspree, servidor propio, etc.) -->
+                    <form method="post" action="#">
+                        <div>
+                            <label for="nombre">Nombre</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+                        </div>
+
+                        <div>
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+                        </div>
+
+                        <div>
+                            <label for="fecha">Fecha de la reserva</label>
+                            <input type="date" id="fecha" name="fecha">
+                        </div>
+
+                        <div>
+                            <label for="personas">Número de personas</label>
+                            <input type="number" id="personas" name="personas" min="1" placeholder="2">
+                        </div>
+
+                        <div>
+                            <label for="mensaje">Mensaje</label>
+                            <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos qué necesitas (horario aproximado, si traes niños, si es una celebración especial...)"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="margin-top: 6px;">
+                            Enviar solicitud
+                        </button>
+                    </form>
+                </div>
+
+                <div class="contact-info">
+                    <div class="contact-info-group">
+                        <strong>Contacto</strong>
+                        <p style="margin-top: 4px;">
+                            (Añade aquí el email y teléfono oficial de La Palmeruca cuando lo tengáis definido.)<br>
+                            Ejemplo: <a href="mailto:reservas@lapalmeruca.com">reservas@lapalmeruca.com</a>
+                        </p>
+                    </div>
+
+                    <div class="contact-info-group">
+                        <strong>Síguenos</strong>
+                        <div class="social-links">
+                            <a class="social-pill" href="https://www.instagram.com/lapalmeruca" target="_blank" rel="noopener noreferrer">
+                                Instagram @lapalmeruca
+                            </a>
+                            <a class="social-pill" href="https://maps.app.goo.gl/QpzwBbFjpHKCaFBE8?g_st=ipc" target="_blank" rel="noopener noreferrer">
+                                Ver en Google Maps
+                            </a>
+                            <a class="social-pill" href="https://la-palmeruca.square.site/" target="_blank" rel="noopener noreferrer">
+                                Pedido online (si está disponible)
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-group">
+                        <strong>Eventos de grupo</strong>
+                        <p style="margin-top: 4px;">
+                            ¿Tienes un cumpleaños, una cena de equipo o un encuentro con amigos? 
+                            Podemos preparar menús cerrados y zonas reservadas en la terraza. 
+                            Escríbenos con antelación y lo organizamos juntos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <div>© <span id="year"></span> La Palmeruca · Comillas, Cantabria</div>
+        <div>Web creada por Tu Web Desde Cero</div>
+    </div>
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+</footer>
+
+</body>
+</html>
